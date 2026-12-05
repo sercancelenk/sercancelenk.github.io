@@ -179,7 +179,7 @@ rendered with Astro's default escaping. A cover file referenced in the JSON but 
 
 ## Reserved paths
 
-Do not create pages or files at `/cadence` or `/hazzmon-io`: those paths on
+Do not create pages or files at `/cadence`, `/breezy` or `/hazzmon-io`: those paths on
 `sercancelenk.github.io` are served by the GitHub Pages sites of those repositories.
 `/doc/sercancelenk_resume.pdf` must keep existing for old links.
 
