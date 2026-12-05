@@ -1,0 +1,122 @@
+---
+import { getImage } from 'astro:assets';
+import { profile } from '../data/profile';
+import { getCurrentRole } from '../lib/content';
+import { defaultTheme, defaultThemeEntry, themes } from '../themes';
+import profilePhoto from '../assets/profile.png';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Adds the Person JSON-LD block. Use on the home page only. */
+  personSchema?: boolean;
+  /** Pages that must not be indexed (404). Also drops canonical and og:url. */
+  noindex?: boolean;
+  ogType?: 'profile' | 'website';
+}
+
+const { title, description, personSchema = false, noindex = false, ogType = 'website' } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = noindex ? undefined : new URL(Astro.url.pathname, site).href;
+const ogImage = await getImage({ src: profilePhoto, width: 512, height: 512, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, site).href;
+
+let jsonLd: string | undefined;
+if (personSchema) {
+  const current = await getCurrentRole();
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    ...(current ? { jobTitle: current.role } : {}),
+    url: site.href,
+    email: `mailto:${profile.email}`,
+    image: ogImageUrl,
+    homeLocation: { '@type': 'Place', name: profile.location },
+    sameAs: [profile.links.github, profile.links.linkedin, profile.links.medium],
+    ...(current ? { worksFor: { '@type': 'Organization', name: current.company } } : {}),
+    alumniOf: { '@type': 'CollegeOrUniversity', name: profile.education.school },
+    knowsAbout: profile.focus,
+  };
+  // Escape "<" so content can never close the script element.
+  jsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
+}
+
+// Each theme's --color-bg, read from its CSS file at build time, for <meta name="theme-color">.
+const themeSources = import.meta.glob<string>('../styles/themes/*.css', { query: '?raw', import: 'default', eager: true });
+const themeBg: Record<string, string> = {};
+for (const theme of themes) {
+  const source = Object.entries(themeSources).find(([path]) => path.endsWith(`/${theme.id}.css`))?.[1] ?? '';
+  const bg = source.match(/--color-bg:\s*([^;]+);/)?.[1]?.trim();
+  if (bg) themeBg[theme.id] = bg;
+}
+
+const themeConfig = {
+  ids: themes.map((t) => t.id),
+  schemes: Object.fromEntries(themes.map((t) => [t.id, t.colorScheme])),
+  bg: themeBg,
+};
+// color-scheme per theme comes from the registry, so theme files hold colour tokens only.
+const colorSchemeCss = themes.map((t) => `[data-theme='${t.id}']{color-scheme:${t.colorScheme}}`).join('');
+---
+
+<!doctype html>
+<html lang="en" class="no-js" data-theme={defaultTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta name="color-scheme" content={defaultThemeEntry.colorScheme} />
+    {themeBg[defaultTheme] && <meta name="theme-color" content={themeBg[defaultTheme]} />}
+    <style is:inline set:html={colorSchemeCss}></style>
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content={`Portrait of ${profile.name}`} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {
+      /* Runs before first paint: applies a stored theme so it never flashes. Otherwise (and without
+         JS) the server-rendered default stays. The OS colour preference is deliberately ignored. */
+    }
+    <script is:inline define:vars={{ themeConfig }}>
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove('no-js');
+        d.classList.add('js');
+        var stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        if (!stored || themeConfig.ids.indexOf(stored) === -1) return;
+        d.setAttribute('data-theme', stored);
+        var scheme = document.querySelector('meta[name="color-scheme"]');
+        if (scheme) scheme.setAttribute('content', themeConfig.schemes[stored]);
+        var color = document.querySelector('meta[name="theme-color"]');
+        if (color && themeConfig.bg[stored]) color.setAttribute('content', themeConfig.bg[stored]);
+      })();
+    </script>
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

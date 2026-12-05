@@ -1,0 +1,12 @@
+title: "Kafka UI"
+tagline: "Kafka management UI with multi-cluster and secure-cluster support."
+description: "A web UI for managing Kafka, with support for multiple clusters and secured clusters. Built on Spring Boot 3 and Java 21 with virtual threads."
+tier: "open-source"
+order: 1
+tags:
+  - "Spring Boot 3"
+  - "Java 21"
+  - "Virtual Threads"
+  - "Kafka"
+links:
+  repo: "https://github.com/sercancelenk/kafka-ui"

@@ -1,0 +1,53 @@
+# Builds the Astro site and deploys dist/ to GitHub Pages.
+# Trigger: push to `develop` (or manual workflow_dispatch).
+# Requires: repo Settings > Pages > Source set to "GitHub Actions".
+# Note: the committed public/cv.pdf and src/data/writing.json are used as-is;
+# this workflow does not regenerate the CV or sync Medium.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Job-level permissions replace the top-level ones, so contents is repeated.
+    # pages: read is for configure-pages, which queries the Pages site config.
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

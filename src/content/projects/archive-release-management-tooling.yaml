@@ -1,0 +1,13 @@
+title: "Release management and CI/CD tooling"
+tagline: "In-house SDLC tooling for CI/CD and release management."
+description: "Web API, Schedule API, REST API and log-monitoring API modules; ClearCase and SVN integration; an Eclipse plugin with SWT and a threaded GUI. Includes the Release and Deployment Tool (2013), integrated with HP PPM, HP ALM and IBM Maximo, built on Java Spring, RESTful web services, Axis 2, JSF 2.2 and PrimeFaces 4."
+tier: "archive"
+order: 3
+org: "Turkcell Technology"
+period: "2013–2015"
+tags:
+  - "Java 7"
+  - "Spring Data"
+  - "J2EE"
+  - "Eclipse plugin"
+  - "JSF"

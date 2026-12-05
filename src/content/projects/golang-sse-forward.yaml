@@ -1,0 +1,9 @@
+title: "SSE Forward"
+tagline: "Forwards server-sent events from one endpoint to another."
+description: "A small service that forwards server-sent events from one endpoint to another."
+tier: "open-source"
+order: 10
+tags:
+  - "Go"
+links:
+  repo: "https://github.com/sercancelenk/golang-sse-forward"

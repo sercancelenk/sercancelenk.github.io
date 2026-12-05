@@ -1,0 +1,10 @@
+title: "Smart Kafka Util"
+tagline: "Library for easy Kafka integration in Java projects."
+description: "Retry, filtering and low-level configuration through YAML files; supports JDK 11 and 17 and Spring Boot 3."
+tier: "archive"
+order: 1
+org: "Personal"
+tags:
+  - "Java"
+  - "Kafka"
+  - "Spring Boot 3"

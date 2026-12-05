@@ -1,0 +1,10 @@
+title: "Buy with Cryptocurrency"
+tagline: "A payment processor smart contract that lets customers pay businesses in crypto."
+description: "A payment processor smart contract for paying businesses with cryptocurrency."
+tier: "open-source"
+order: 9
+tags:
+  - "JavaScript"
+  - "Smart contracts"
+links:
+  repo: "https://github.com/sercancelenk/dapp-buy-with-cryptocurrency"

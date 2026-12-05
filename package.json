@@ -1,29 +1,22 @@
 {
-  "name": "Resume",
-  "version": "0.0.1",
-  "description": "Resume generator",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "mustache data.json index.mustache > public/index.html && rm -Rf docs/* && cp -Rf public/* docs/"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@gitlab.com/luisfuentes/pituto.git"
-  },
-  "keywords": [
-    "static",
-    "resume",
-    "cv",
-    "generator"
-  ],
-  "author": "Luis Fuentes",
+  "name": "sercancelenk.github.io",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personal site and CV of Sercan Çelenk",
   "license": "MIT",
-  "bugs": {
-    "url": "https://gitlab.com/luisfuentes/pituto/issues"
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "cv:pdf": "node scripts/cv-pdf.mjs",
+    "writing:sync": "node scripts/writing-sync.mjs"
   },
-  "homepage": "https://gitlab.com/luisfuentes/pituto#README",
-  "devDependencies": {
-    "mustache": "^2.2.1"
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,13 @@
+title: "FlexDQ"
+tagline: "Data-quality tool that compares data between multiple integrated systems."
+description: "Spring Boot 1.5 and Java 8 with Spring Data and MySQL, dynamic job scheduling with Spring Quartz and a Hazelcast multicast distributed cache; containerised on Docker and OpenShift with Jenkins integration."
+tier: "archive"
+order: 2
+org: "Turkcell Technology"
+tags:
+  - "Spring Boot"
+  - "Java 8"
+  - "Quartz"
+  - "Hazelcast"
+  - "MySQL"
+  - "OpenShift"

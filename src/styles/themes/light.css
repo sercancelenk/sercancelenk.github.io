@@ -1,0 +1,11 @@
+/* Light theme. color-scheme comes from the registry in src/themes.ts. */
+[data-theme='light'] {
+  --color-bg: #f8f7f4;
+  --color-surface: #ffffff;
+  --color-text: #1a1c1f;
+  --color-text-muted: #575c64;
+  --color-border: #e3e1db;
+  --color-border-strong: #8b8f96;
+  --color-accent: #0b6b5c;
+  --color-accent-contrast: #ffffff;
+}

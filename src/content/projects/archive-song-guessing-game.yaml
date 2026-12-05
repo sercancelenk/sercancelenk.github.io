@@ -1,0 +1,11 @@
+title: "Song guessing game"
+tagline: "Players guess the song being played."
+description: "Spring, Spring Security, RESTful services, MySQL and Hibernate."
+tier: "archive"
+order: 9
+year: 2013
+tags:
+  - "Spring"
+  - "Spring Security"
+  - "MySQL"
+  - "Hibernate"

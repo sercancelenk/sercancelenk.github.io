@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import profilePhoto from '../assets/profile.png';
+import Icon from './Icon.astro';
+import { getProfileText } from '../lib/content';
+
+const { intro } = await getProfileText();
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow">{profile.location}</p>
+      <h1 id="hero-title" class="hero__name">{profile.name}</h1>
+      <p class="hero__headline">{profile.headline}</p>
+      <p class="hero__intro">{intro}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#work">See my work</a>
+        <a class="btn" href={profile.cv.pdfPath} download={profile.cv.fileName}>
+          <Icon name="download" />
+          Download CV
+        </a>
+      </div>
+
+      <ul class="hero__social">
+        <li>
+          <a class="icon-btn" href={profile.links.github} rel="noopener me">
+            <Icon name="github" /><span class="sr-only">GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a class="icon-btn" href={profile.links.linkedin} rel="noopener me">
+            <Icon name="linkedin" /><span class="sr-only">LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a class="icon-btn" href={profile.links.medium} rel="noopener me">
+            <Icon name="medium" /><span class="sr-only">Medium</span>
+          </a>
+        </li>
+        <li>
+          <a class="icon-btn" href={`mailto:${profile.email}`}>
+            <Icon name="mail" /><span class="sr-only">Email {profile.email}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    {/* The source is a wide candid shot; the frame zooms in on the face and leaves out the signage. */}
+    <div class="hero__photo face-frame">
+      <Image
+        src={profilePhoto}
+        alt={`Portrait of ${profile.name}`}
+        widths={[200, 400, 800]}
+        sizes="(min-width: 48rem) 400px, 187px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-8) var(--space-8);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .hero__text {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 46rem;
+  }
+
+  .hero__name {
+    font-size: var(--text-3xl);
+    letter-spacing: -0.03em;
+  }
+
+  .hero__headline {
+    font-size: var(--text-xl);
+    line-height: 1.35;
+    font-weight: 500;
+    max-width: 38rem;
+  }
+
+  .hero__intro {
+    max-width: 38rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .hero__social {
+    display: flex;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Framing (crop around the face) comes from .face-frame in global.css. */
+  .hero__photo {
+    width: 240px;
+  }
+
+  @media (max-width: 48rem) {
+    .hero {
+      padding-block: var(--space-6) var(--space-7);
+    }
+
+    .hero__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    .hero__photo {
+      grid-row: 1;
+      width: 112px;
+    }
+  }
+</style>

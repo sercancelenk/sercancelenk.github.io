@@ -1,0 +1,38 @@
+/* Print always uses light colours, whatever theme is active on screen. */
+@media print {
+  /*
+    Every theme rule (tokens and the registry's color-scheme) is [data-theme='<id>'], (0,1,0).
+    html:root[data-theme] is (0,2,1), so print wins in every theme; html:root covers a page
+    without the attribute.
+  */
+  html:root,
+  html:root[data-theme] {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-text: #111111;
+    --color-text-muted: #4a4f57;
+    --color-border: #d9d9d9;
+    --color-border-strong: #8b8f96;
+    --color-accent: #0b6b5c;
+    --color-accent-contrast: #ffffff;
+  }
+
+  @page {
+    size: A4;
+    margin: 13mm 14mm 13mm;
+  }
+
+  html {
+    font-size: 9.6pt;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

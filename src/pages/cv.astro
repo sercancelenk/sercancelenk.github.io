@@ -1,0 +1,458 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+import { profile } from '../data/profile';
+import { getCredentials, getExperience, getProfileText, getProjects, getTalks } from '../lib/content';
+import { displayUrl, formatRange } from '../lib/format';
+import '../styles/print.css';
+
+const { featured, openSource, archive } = await getProjects();
+const text = await getProfileText();
+const experience = await getExperience();
+const talks = await getTalks();
+const { awards, certificates } = await getCredentials();
+const mainLink = (links: (typeof featured)[number]['data']['links']) => links?.site ?? links?.repo ?? links?.app ?? '';
+const siteUrl = (Astro.site ?? new URL(Astro.url.origin)).href;
+const recognition = [...awards, ...certificates];
+const recognitionTitle =
+  awards.length && certificates.length ? 'Awards & certificates' : awards.length ? 'Awards' : 'Certificates';
+---
+
+<Base
+  title={`CV — ${profile.name}`}
+  description={`Curriculum vitae of ${profile.name}, ${profile.headline}.`}
+>
+  <div class="cv-toolbar no-print">
+    <div class="cv-toolbar__inner">
+      <a class="btn btn--sm" href="/"><Icon name="arrow-left" />Back to home</a>
+      <div class="cv-toolbar__right">
+        <ThemeSwitch />
+        <a class="btn btn--primary btn--sm" href={profile.cv.pdfPath} download={profile.cv.fileName}>
+          <Icon name="download" />Download PDF
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="cv" id="main">
+    <header class="cv__header">
+      <div>
+        <h1 class="cv__name">{profile.name}</h1>
+        <p class="cv__headline">{profile.headline}</p>
+      </div>
+      <ul class="cv__contact">
+        <li>{profile.location}</li>
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={profile.links.linkedin}>{displayUrl(profile.links.linkedin)}</a></li>
+        <li><a href={profile.links.github}>{displayUrl(profile.links.github)}</a></li>
+        <li><a href={siteUrl}>{displayUrl(siteUrl)}</a></li>
+      </ul>
+    </header>
+
+    <section class="cv__section" aria-labelledby="cv-summary">
+      <h2 id="cv-summary">Summary</h2>
+      <div class="cv__summary">
+        <p>{text.about[0]}</p>
+        <p class="cv__focus"><strong>Focus:</strong> {profile.focus.join(' · ')}</p>
+      </div>
+    </section>
+
+    <section class="cv__section" aria-labelledby="cv-experience">
+      <h2 id="cv-experience">Experience</h2>
+      <div class="cv__list">
+        {
+          experience.map((entry) => {
+            const e = entry.data;
+            // Every role is shown with all of its detail; roles without detail stay compact.
+            const full = e.highlights.length > 0 || e.stack.length > 0;
+            return (
+              <article class:list={['cv__role', { 'cv__role--compact': !full }]}>
+                <div class="cv__row">
+                  <h3>
+                    {e.role}, <span class="cv__org">{e.company}</span>
+                  </h3>
+                  <p class="cv__date">{formatRange(e.start, e.end)}</p>
+                </div>
+                <p class="cv__text">{e.summary}</p>
+                {full && e.highlights.length > 0 && (
+                  <ul class="cv__bullets">
+                    {e.highlights.map((h) => (
+                      <li>{h}</li>
+                    ))}
+                  </ul>
+                )}
+                {full && e.stack.length > 0 && (
+                  <p class="cv__stack">
+                    <strong>Stack:</strong> {e.stack.join(', ')}
+                  </p>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section class="cv__section cv__section--keep" aria-labelledby="cv-skills">
+      <h2 id="cv-skills">Skills</h2>
+      <ul class="cv__plain cv__skills">
+        {
+          profile.skills.map((g) => (
+            <li>
+              <strong>{g.group}:</strong> {g.items.join(', ')}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="cv__section" aria-labelledby="cv-projects">
+      <h2 id="cv-projects">Selected projects</h2>
+      <div class="cv__list">
+        {
+          featured.map((p) => (
+            <article class="cv__project">
+              <div class="cv__row">
+                <h3>{p.data.title}</h3>
+                <a class="cv__url" href={mainLink(p.data.links)}>{displayUrl(mainLink(p.data.links))}</a>
+              </div>
+              <p class="cv__text">
+                {p.data.tagline} {p.data.description}
+              </p>
+            </article>
+          ))
+        }
+        <article class="cv__project">
+          <h3>Open source</h3>
+          <ul class="cv__oss">
+            {
+              openSource.map((p) => (
+                <li>
+                  <strong>{p.data.title}</strong> — {p.data.tagline}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="cv__text">All at <a href={profile.links.github}>{displayUrl(profile.links.github)}</a></p>
+        </article>
+      </div>
+    </section>
+
+    {
+      archive.length > 0 && (
+        <section class="cv__section" aria-labelledby="cv-earlier">
+          <h2 id="cv-earlier">Selected earlier projects</h2>
+          <div class="cv__list">
+            {archive.map((p) => {
+              const meta = [p.data.org, p.data.period ?? p.data.year].filter(Boolean).join(', ');
+              return (
+                <article class="cv__project">
+                  <div class="cv__row">
+                    <h3>{p.data.title}</h3>
+                    {meta && <p class="cv__date">{meta}</p>}
+                  </div>
+                  <p class="cv__text">
+                    {p.data.tagline} {p.data.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="cv__columns">
+      {
+        recognition.length > 0 && (
+          <section class="cv__section cv__section--keep" aria-labelledby="cv-recognition">
+            <h2 id="cv-recognition">{recognitionTitle}</h2>
+            <ul class="cv__plain">
+              {recognition.map((c) => (
+                <li>
+                  {c.data.title} — {c.data.issuer}, {c.data.year}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      {
+        talks.length > 0 && (
+          <section class="cv__section cv__section--keep" aria-labelledby="cv-talks">
+            <h2 id="cv-talks">Talks</h2>
+            <ul class="cv__plain">
+              {talks.map((t) => (
+                <li>
+                  {t.data.title} — {t.data.venue}
+                  {t.data.year && `, ${t.data.year}`}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <section class="cv__section cv__section--keep" aria-labelledby="cv-education">
+        <h2 id="cv-education">Education</h2>
+        <ul class="cv__plain">
+          <li>
+            {profile.education.school} — {profile.education.field}, {profile.education.start}–{profile.education.end}
+          </li>
+          {profile.languages && <li>Languages: {profile.languages.join(', ')}</li>}
+        </ul>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .cv-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cv-toolbar__inner,
+  .cv {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding-inline: clamp(var(--space-4), 4vw, var(--space-6));
+  }
+
+  .cv-toolbar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    min-height: var(--header-height);
+    padding-block: var(--space-3);
+  }
+
+  .cv-toolbar__right {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .cv {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-7);
+  }
+
+  .cv a {
+    overflow-wrap: anywhere;
+  }
+
+  .cv__header {
+    display: grid;
+    gap: var(--space-3);
+    padding-bottom: var(--space-5);
+    border-bottom: 2px solid var(--color-text);
+  }
+
+  .cv__name {
+    font-size: var(--text-3xl);
+    letter-spacing: -0.03em;
+  }
+
+  .cv__headline {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .cv__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* 40 px hit area on screen; print resets it (no tap targets on paper). */
+  .cv__contact a,
+  .cv__url {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .cv__section {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .cv__section > h2 {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    padding-top: 0.25em;
+  }
+
+  .cv__summary,
+  .cv__list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .cv__role,
+  .cv__project {
+    display: grid;
+    gap: var(--space-1);
+    break-inside: avoid;
+  }
+
+  .cv__role--compact {
+    gap: 0;
+  }
+
+  .cv__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+  }
+
+  .cv h3 {
+    font-size: var(--text-base);
+    font-weight: 650;
+  }
+
+  .cv__org {
+    font-weight: 500;
+  }
+
+  .cv__date,
+  .cv__url {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .cv__text,
+  .cv__stack,
+  .cv__focus {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .cv__stack strong,
+  .cv__focus strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .cv__bullets {
+    padding-left: 1.1rem;
+    font-size: var(--text-sm);
+  }
+
+  .cv__skills strong {
+    font-weight: 600;
+  }
+
+  .cv__oss,
+  .cv__plain {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .cv__oss {
+    color: var(--color-text-muted);
+  }
+
+  .cv__oss strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .cv__columns {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 40rem) {
+    .cv__section {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+
+  @media print {
+    /*
+      Block flow, not grid, for the page and the column block: Chrome does not honour
+      break-inside: avoid on the short sections below while they sit in a grid.
+    */
+    .cv {
+      display: block;
+      max-width: none;
+      padding: 0;
+    }
+
+    .cv > * + *,
+    .cv__columns > * + * {
+      margin-top: 1.1rem;
+    }
+
+    .cv__header {
+      padding-bottom: 0.8rem;
+      gap: 0.4rem;
+    }
+
+    .cv__name {
+      font-size: 2rem;
+    }
+
+    .cv__headline {
+      font-size: 1.05rem;
+    }
+
+    .cv__section {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .cv__summary,
+    .cv__list {
+      gap: 0.6rem;
+    }
+
+    .cv__columns {
+      display: block;
+    }
+
+    .cv a {
+      text-decoration: none;
+    }
+
+    .cv__contact a,
+    .cv__url {
+      min-height: 0;
+    }
+
+    /*
+      Each heading sits in the same grid row as the start of its content, so it moves with it.
+      No break-after: avoid on h2 here: in this grid Chrome then ignores break-inside: avoid on
+      the short sections below and splits them (tested with Chrome's PDF output).
+      Short sections move to the next page whole instead of leaving one line behind.
+    */
+    .cv__section--keep {
+      break-inside: avoid;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+title: "Mesaj.Ninja"
+tagline: "Contact-centre platform for talking to customers over WhatsApp, Viber and BiP."
+description: "Turkey winner of the BNP Paribas International Hackathon. Built with Spring, Java 8 and Java concurrency, an AngularJS front end and Ruby Cucumber integration tests."
+tier: "archive"
+order: 5
+org: "Dumetech"
+year: 2015
+tags:
+  - "Java 8"
+  - "Spring"
+  - "AngularJS"
+  - "Cucumber"

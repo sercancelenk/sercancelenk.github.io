@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { monogram } from '../lib/format';
+import { projectLinks, type Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+  size: 'large' | 'small';
+}
+
+const { project, size } = Astro.props;
+const { title, tagline, description, tags, links, icon, year } = project.data;
+const buttons = projectLinks(links);
+const iconSize = size === 'large' ? 48 : 36;
+const headingId = `project-${project.id}`;
+---
+
+<article class:list={['card', `card--${size}`]} aria-labelledby={headingId}>
+  <div class="card__head">
+    {
+      icon ? (
+        <Image class="card__icon" src={icon} alt="" width={iconSize} height={iconSize} />
+      ) : (
+        <span class="card__icon card__monogram" aria-hidden="true">
+          {monogram(title)}
+        </span>
+      )
+    }
+    <div>
+      <h3 class="card__title" id={headingId}>{title}</h3>
+      {year && <p class="card__year">{year}</p>}
+    </div>
+  </div>
+
+  <p class="card__tagline">{tagline}</p>
+  {size === 'large' && <p class="card__description">{description}</p>}
+
+  {
+    tags.length > 0 && (
+      <ul class="tags card__tags" aria-label="Technologies">
+        {tags.map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  <div class="card__actions">
+    {
+      buttons.map((b, i) => (
+        <a class:list={['btn btn--sm', { 'btn--primary': i === 0 && size === 'large' }]} href={b.href} rel="noopener">
+          <span class="sr-only">{title} — </span>
+          {b.label}
+          {b.kind === 'repo' ? <Icon name="github" /> : <Icon name="external-link" />}
+        </a>
+      ))
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--duration) ease;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--color-border-strong);
+  }
+
+  .card--large {
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .card__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .card__icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+  }
+
+  .card--large .card__icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .card__monogram {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .card--large .card__monogram {
+    font-size: var(--text-lg);
+  }
+
+  .card__title {
+    font-size: var(--text-lg);
+  }
+
+  .card--large .card__title {
+    font-size: var(--text-xl);
+  }
+
+  .card__year {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .card__tagline {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .card--large .card__tagline {
+    font-size: var(--text-base);
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .card__description {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+</style>

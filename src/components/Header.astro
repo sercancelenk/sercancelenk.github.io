@@ -1,0 +1,264 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import profilePhoto from '../assets/profile.png';
+import Icon from './Icon.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+import { getPosts } from '../lib/writing';
+
+// "Writing" only when the home page renders that section.
+const hasWriting = (await getPosts(1)).length > 0;
+
+const nav = [
+  { href: '/#work', label: 'Work' },
+  ...(hasWriting ? [{ href: '/#writing', label: 'Writing' }] : []),
+  { href: '/#about', label: 'About' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#talks', label: 'Talks' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="header__name" href="/">
+      <span class="header__avatar face-frame">
+        <Image src={profilePhoto} alt="" width={54} height={54} densities={[1, 2]} loading="eager" />
+      </span>
+      <span class="header__name-full">{profile.name}</span>
+      <span class="header__name-short" aria-hidden="true">{profile.name.split(' ')[0]}</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Main">
+      <button
+        type="button"
+        class="icon-btn header__menu-btn js-only"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        data-menu-button
+      >
+        <span class="sr-only">Menu</span>
+        <span class="header__menu-open"><Icon name="menu" /></span>
+        <span class="header__menu-close"><Icon name="close" /></span>
+      </button>
+      <ul id="main-nav" class="header__links" data-menu>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <ThemeSwitch />
+      <a class="btn btn--primary btn--sm" href={profile.cv.pdfPath} download={profile.cv.fileName}>
+        <Icon name="download" />
+        <span class="header__cv-label">Download CV</span><span class="header__cv-short" aria-hidden="true">CV</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (button && menu) {
+    const setOpen = (open: boolean, restoreFocus = false) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+      if (!open && restoreFocus) button.focus();
+    };
+
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+    });
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node;
+      if (!menu.contains(target) && !button.contains(target)) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+  }
+
+  /* Header links get a 40 px hit area without changing the bar height. */
+  .header__name,
+  .header__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .header__name {
+    gap: var(--space-2);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* 32 px circle; the image inside is 5/3 of that (54 px), so 1x/2x sources are 54/108 px. */
+  .header__avatar {
+    width: 32px;
+  }
+
+  .header__name-short {
+    display: none;
+  }
+
+  .header__nav {
+    margin-left: auto;
+  }
+
+  .header__links {
+    display: flex;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .header__links a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .header__links a:hover {
+    color: var(--color-text);
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .header__menu-btn,
+  .header__menu-close,
+  .header__cv-short {
+    display: none;
+  }
+
+  [aria-expanded='true'] .header__menu-open {
+    display: none;
+  }
+
+  [aria-expanded='true'] .header__menu-close {
+    display: contents;
+  }
+
+  @media (max-width: 52rem) {
+    .header__inner {
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-3);
+    }
+
+    /* JS: collapsed into a disclosure menu. */
+    :global(.js) .header__menu-btn {
+      display: inline-grid;
+    }
+
+    :global(.js) .header__nav {
+      order: 2;
+    }
+
+    :global(.js) .header__links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: var(--space-2) var(--space-4) var(--space-4);
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-base);
+    }
+
+    :global(.js) .header__links.is-open {
+      display: flex;
+    }
+
+    :global(.js) .header__links a {
+      display: block;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    :global(.js) .header__actions {
+      margin-left: auto;
+    }
+
+    /* No JS: links wrap onto their own row and stay visible. */
+    :global(.no-js) .header__nav {
+      order: 3;
+      flex-basis: 100%;
+      margin: 0;
+      padding-bottom: var(--space-3);
+    }
+
+    :global(.no-js) .header__links {
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+    }
+
+    :global(.no-js) .header__actions {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 26rem) {
+    /* Visually hidden but still the link's accessible name. */
+    .header__cv-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .header__cv-short {
+      display: inline;
+    }
+  }
+
+  /* Narrowest phones: show the first name only; the full name stays the link's accessible name. */
+  @media (max-width: 22.5rem) {
+    .header__name-full {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .header__name-short {
+      display: inline;
+    }
+  }
+</style>

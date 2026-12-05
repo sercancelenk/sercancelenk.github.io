@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
+---
+
+<Base title={`Page not found — ${profile.name}`} description="This page does not exist." noindex>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Header />
+  <main id="main" class="container notfound">
+    <p class="eyebrow">404</p>
+    <h1>This page does not exist.</h1>
+    <p>The link may be old, or the address may have a typo.</p>
+    <p><a class="btn btn--primary" href="/">Go to the home page</a></p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .notfound {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-9);
+    min-height: 60vh;
+    align-content: start;
+  }
+
+  .notfound h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .notfound p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+</style>

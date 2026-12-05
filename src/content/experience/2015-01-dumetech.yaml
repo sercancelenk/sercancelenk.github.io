@@ -1,0 +1,14 @@
+company: "Dumetech"
+role: "Co-founder & Head of Core Development"
+start: "2015-01"
+end: "2016-01"
+summary: "Co-founded the startup and led core development of Mesaj.Ninja, a contact-centre platform for talking to customers over WhatsApp, Viber and BiP."
+highlights:
+  - "Built Mesaj.Ninja with Spring, Java 8 and Java concurrency, with an AngularJS front end and Ruby Cucumber integration tests"
+  - "Turkey winner of the BNP Paribas International Hackathon 2015 in Istanbul"
+stack:
+  - "Java 8"
+  - "Spring"
+  - "AngularJS"
+  - "Ruby"
+  - "Cucumber"

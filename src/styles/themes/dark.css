@@ -1,0 +1,11 @@
+/* Dark theme. color-scheme comes from the registry in src/themes.ts. */
+[data-theme='dark'] {
+  --color-bg: #111315;
+  --color-surface: #171a1d;
+  --color-text: #e9e7e2;
+  --color-text-muted: #a3a8af;
+  --color-border: #2a2e33;
+  --color-border-strong: #6b7078;
+  --color-accent: #5ccfb8;
+  --color-accent-contrast: #08201b;
+}

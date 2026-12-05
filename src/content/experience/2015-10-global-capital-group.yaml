@@ -1,0 +1,16 @@
+company: "Global Capital Group"
+role: "Senior Software Engineer"
+start: "2015-10"
+end: "2016-04"
+summary: "Online banking, payment team: project-based work on Spring Boot microservices."
+highlights:
+  - "Microservice architecture on Spring Boot 1.5 with Zuul filters"
+  - "Logging and analysis with ELK and Apache Zeppelin"
+  - "Unit testing with JUnit and Mockito"
+stack:
+  - "Spring Boot 1.5"
+  - "Zuul"
+  - "ELK"
+  - "Zeppelin"
+  - "JUnit"
+  - "Mockito"

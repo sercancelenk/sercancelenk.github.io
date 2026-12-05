@@ -1,0 +1,10 @@
+title: "Spring Cloud Microservices"
+tagline: "A reference microservices stack with authentication at the gateway."
+description: "A reference stack with Cloud Gateway, LoadBalancer, Eureka and Config, plus custom authentication at the gateway."
+tier: "open-source"
+order: 8
+tags:
+  - "Java"
+  - "Spring Cloud"
+links:
+  repo: "https://github.com/sercancelenk/spring-cloud-microservices"

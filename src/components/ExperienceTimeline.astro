@@ -1,0 +1,131 @@
+---
+import { formatYearMonth } from '../lib/format';
+import type { Experience } from '../lib/content';
+
+interface Props {
+  entries: Experience[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol class="timeline">
+  {
+    entries.map((entry) => {
+      const e = entry.data;
+      // A role is shown in full whenever it has detail; roles with a summary only stay compact.
+      const full = e.highlights.length > 0 || e.stack.length > 0;
+      return (
+        <li class:list={['timeline__item', { 'timeline__item--compact': !full }]}>
+          <div class="timeline__when">
+            <time datetime={e.start}>{formatYearMonth(e.start)}</time> –{' '}
+            {e.end === 'present' ? 'Present' : <time datetime={e.end}>{formatYearMonth(e.end)}</time>}
+          </div>
+          <div class="timeline__body">
+            <h3 class="timeline__role">
+              {e.role} <span class="timeline__company">· {e.company}</span>
+            </h3>
+            {e.location && <p class="timeline__location">{e.location}</p>}
+            <p class="timeline__summary">{e.summary}</p>
+            {full && e.highlights.length > 0 && (
+              <ul class="timeline__highlights">
+                {e.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            )}
+            {full && e.stack.length > 0 && (
+              <ul class="tags timeline__stack" aria-label="Stack">
+                {e.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .timeline {
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .timeline__item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .timeline__item--compact {
+    padding-block: var(--space-3);
+  }
+
+  .timeline__when {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    padding-top: 0.3em;
+  }
+
+  .timeline__body {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 46rem;
+  }
+
+  .timeline__role {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .timeline__item--compact .timeline__role {
+    font-size: var(--text-base);
+  }
+
+  .timeline__company {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .timeline__summary,
+  .timeline__location {
+    color: var(--color-text-muted);
+  }
+
+  .timeline__item--compact .timeline__summary {
+    font-size: var(--text-sm);
+  }
+
+  .timeline__highlights {
+    display: grid;
+    gap: var(--space-1);
+    padding-left: 1.1rem;
+  }
+
+  .timeline__highlights li::marker {
+    color: var(--color-accent);
+  }
+
+  .timeline__stack {
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 40rem) {
+    .timeline__item {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

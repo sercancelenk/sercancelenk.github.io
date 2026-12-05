@@ -1,0 +1,14 @@
+title: "Gundem.in"
+tagline: "Customisable news portal and crawler: 200+ sources mixed with Twitter and Facebook, served to mobile."
+description: "Kafka for on-demand crawling, Ruby Sinatra, and Solr for indexing and grouping news; Spring 3, AspectJ and Cassandra, with an Android app."
+tier: "archive"
+order: 6
+org: "Personal"
+period: "from 2013"
+tags:
+  - "Kafka"
+  - "Ruby Sinatra"
+  - "Solr"
+  - "Spring 3"
+  - "Cassandra"
+  - "Android"

@@ -1,0 +1,528 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { profile } from '../data/profile';
+import {
+  getCredentials,
+  getCurrentRole,
+  getExperience,
+  getProfileText,
+  getProjects,
+  getTalks,
+} from '../lib/content';
+import { displayUrl } from '../lib/format';
+import { getPosts, WRITING_LIMIT } from '../lib/writing';
+import WritingCard from '../components/WritingCard.astro';
+
+const { featured, openSource, archive } = await getProjects();
+const text = await getProfileText();
+const experience = await getExperience();
+const talks = await getTalks();
+const { awards, certificates } = await getCredentials();
+const current = await getCurrentRole();
+const posts = await getPosts(WRITING_LIMIT);
+
+// Section labels ("01 — Work") are numbered from the sections actually rendered.
+const sectionIds = ['work', ...(posts.length > 0 ? ['writing'] : []), 'about', 'experience', 'skills', 'talks', 'contact'];
+const num = (id: string) => String(sectionIds.indexOf(id) + 1).padStart(2, '0');
+
+const title = current ? `${profile.name} — ${current.role}` : profile.name;
+const description = `${profile.name} — ${text.description}`;
+---
+
+<Base title={title} description={description} personSchema ogType="profile">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Header />
+
+  <main id="main">
+    <Hero />
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">{num('work')} — Work</p>
+          <h2 id="work-title" class="section__title">Things I've built</h2>
+          <p class="section__lead">
+            Products I'm building now, open-source tools from my day-to-day work, and earlier projects.
+          </p>
+        </div>
+
+        <div class="grid grid--featured">
+          {featured.map((project) => <ProjectCard project={project} size="large" />)}
+        </div>
+
+        <h3 class="subhead" id="open-source-title">Open source &amp; tools</h3>
+        <div class="grid grid--small" role="list" aria-labelledby="open-source-title">
+          {
+            openSource.map((project) => (
+              <div role="listitem" class="grid__cell">
+                <ProjectCard project={project} size="small" />
+              </div>
+            ))
+          }
+        </div>
+
+        {
+          archive.length > 0 && (
+            <>
+              <h3 class="subhead" id="earlier-work-title">Earlier work</h3>
+              <ul class="earlier" aria-labelledby="earlier-work-title">
+                {archive.map((p) => {
+                  const when = p.data.period ?? p.data.year;
+                  const meta = [p.data.org, when].filter(Boolean).join(' · ');
+                  return (
+                    <li class="earlier__item">
+                      <div class="earlier__head">
+                        <h4 class="earlier__title">{p.data.title}</h4>
+                        {meta && <p class="earlier__meta">{meta}</p>}
+                      </div>
+                      <p class="earlier__text">
+                        {p.data.tagline} {p.data.description}
+                      </p>
+                      {p.data.tags.length > 0 && (
+                        <ul class="tags" aria-label="Technologies">
+                          {p.data.tags.map((t) => (
+                            <li>{t}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )
+        }
+      </div>
+    </section>
+
+    {
+      posts.length > 0 && (
+        <section id="writing" class="section" aria-labelledby="writing-title">
+          <div class="container">
+            <div class="section__head">
+              <p class="eyebrow">{num('writing')} — Writing</p>
+              <h2 id="writing-title" class="section__title">
+                Articles
+              </h2>
+              <p class="section__lead">What I write about the systems and tools I build, on Medium.</p>
+            </div>
+            <ul class="grid grid--posts" role="list">
+              {posts.map((post) => (
+                <li class="grid__cell">
+                  <WritingCard post={post} />
+                </li>
+              ))}
+            </ul>
+            <p class="more">
+              <a class="btn" href={profile.links.medium} rel="noopener">
+                <Icon name="medium" />
+                All articles on Medium
+              </a>
+            </p>
+          </div>
+        </section>
+      )
+    }
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container two-col">
+        <div class="section__head">
+          <p class="eyebrow">{num('about')} — About</p>
+          <h2 id="about-title" class="section__title">About me</h2>
+        </div>
+        <div class="about">
+          <div class="prose">
+            {text.about.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <div>
+            <h3 class="subhead subhead--flush">Focus areas</h3>
+            <ul class="focus">
+              {profile.focus.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">{num('experience')} — Experience</p>
+          <h2 id="experience-title" class="section__title">Where I've worked</h2>
+        </div>
+        <ExperienceTimeline entries={experience} />
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">{num('skills')} — Skills</p>
+          <h2 id="skills-title" class="section__title">What I work with</h2>
+        </div>
+        <dl class="skills">
+          {
+            profile.skills.map((g) => (
+              <div class="skills__group">
+                <dt class="skills__label">{g.group}</dt>
+                <dd>
+                  <ul class="tags">
+                    {g.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section id="talks" class="section" aria-labelledby="talks-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">{num('talks')} — Talks &amp; recognition</p>
+          <h2 id="talks-title" class="section__title">Talks, awards and learning</h2>
+        </div>
+        <div class="grid grid--small recognition">
+          {
+            talks.length > 0 && (
+              <div>
+                <h3 class="subhead subhead--flush">Talks</h3>
+                <ul class="plain-list">
+                  {talks.map((t) => (
+                    <li>
+                      <strong>{t.data.title}</strong>
+                      <span>
+                        {t.data.venue}
+                        {t.data.year && `, ${t.data.year}`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+          {
+            awards.length > 0 && (
+              <div>
+                <h3 class="subhead subhead--flush">Awards</h3>
+                <ul class="plain-list">
+                  {awards.map((c) => (
+                    <li>
+                      <strong>{c.data.title}</strong>
+                      <span>
+                        {c.data.issuer}, {c.data.year}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+          {
+            certificates.length > 0 && (
+              <div>
+                <h3 class="subhead subhead--flush">Certificates</h3>
+                <ul class="plain-list">
+                  {certificates.map((c) => (
+                    <li>
+                      <strong>{c.data.title}</strong>
+                      <span>
+                        {c.data.issuer}, {c.data.year}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+          <div>
+            <h3 class="subhead subhead--flush">Education</h3>
+            <ul class="plain-list">
+              <li>
+                <strong>{profile.education.school}</strong>
+                <span>
+                  {profile.education.field}, {profile.education.start}–{profile.education.end}
+                </span>
+              </li>
+              {
+                profile.languages && (
+                  <li>
+                    <strong>Languages</strong>
+                    <span>{profile.languages.join(', ')}</span>
+                  </li>
+                )
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container two-col">
+        <div class="section__head">
+          <p class="eyebrow">{num('contact')} — Contact</p>
+          <h2 id="contact-title" class="section__title">Get in touch</h2>
+          <p class="section__lead">
+            The best way to reach me is email. I'm also on LinkedIn and GitHub.
+          </p>
+        </div>
+        <ul class="contact">
+          <li>
+            <a href={`mailto:${profile.email}`}>
+              <Icon name="mail" />
+              <span><span class="contact__label">Email</span>{profile.email}</span>
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.linkedin} rel="noopener me">
+              <Icon name="linkedin" />
+              <span><span class="contact__label">LinkedIn</span>{displayUrl(profile.links.linkedin)}</span>
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.github} rel="noopener me">
+              <Icon name="github" />
+              <span><span class="contact__label">GitHub</span>{displayUrl(profile.links.github)}</span>
+            </a>
+          </li>
+          <li>
+            <a href={profile.links.medium} rel="noopener me">
+              <Icon name="medium" />
+              <span><span class="contact__label">Medium</span>{displayUrl(profile.links.medium)}</span>
+            </a>
+          </li>
+          <li>
+            <a href="/cv/">
+              <Icon name="download" />
+              <span><span class="contact__label">CV</span>Read online or download as PDF</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .earlier {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .earlier__item {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .earlier__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+  }
+
+  .earlier__title {
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .earlier__meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .earlier__text {
+    max-width: 46rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .skills {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+  }
+
+  .skills__group {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .skills__label {
+    font-weight: 600;
+    padding-top: 0.15em;
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  @media (max-width: 40rem) {
+    .skills__group {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .grid--featured {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .grid--small {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  }
+
+  .grid--posts {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .more {
+    margin-top: var(--space-6);
+  }
+
+  .grid__cell {
+    display: grid;
+  }
+
+  .subhead {
+    margin: var(--space-7) 0 var(--space-4);
+    font-size: var(--text-lg);
+  }
+
+  .subhead--flush {
+    margin-top: 0;
+    font-size: var(--text-base);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .about {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .prose {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 42rem;
+    font-size: var(--text-lg);
+  }
+
+  .focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .focus li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+  }
+
+  .recognition {
+    gap: var(--space-6);
+  }
+
+  .plain-list {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .plain-list li {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .plain-list strong {
+    font-weight: 550;
+  }
+
+  .plain-list span {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .contact {
+    display: grid;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .contact a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contact svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    color: var(--color-text-muted);
+  }
+
+  .contact a > span {
+    display: grid;
+  }
+
+  .contact__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 52rem) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+title: "News Crawler Tool"
+tagline: "Ruby crawler with a mapping-based design."
+description: "Failure handling, crawl reporting and a REST API."
+tier: "archive"
+order: 7
+period: "2014–2015"
+tags:
+  - "Ruby"
+  - "REST API"

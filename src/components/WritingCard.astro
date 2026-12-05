@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import { formatYearMonth } from '../lib/format';
+import type { Post } from '../lib/writing';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const headingId = `post-${post.id.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
+---
+
+<article class="post" aria-labelledby={headingId}>
+  <div class="post__cover">
+    {
+      post.image && (
+        <Image
+          src={post.image}
+          alt=""
+          width={800}
+          widths={[400, 800]}
+          quality={75}
+          sizes="(min-width: 72rem) 352px, (min-width: 48rem) 45vw, 92vw"
+          loading="lazy"
+          decoding="async"
+        />
+      )
+    }
+  </div>
+  <div class="post__body">
+    <p class="post__date"><time datetime={post.date}>{formatYearMonth(post.date.slice(0, 7))}</time></p>
+    <h3 class="post__title" id={headingId}>
+      <a href={post.url} rel="noopener">{post.title}</a>
+    </h3>
+    {post.excerpt && <p class="post__excerpt">{post.excerpt}</p>}
+    {
+      post.tags.length > 0 && (
+        <ul class="tags post__tags" aria-label="Topics">
+          {post.tags.slice(0, 3).map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .post {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--duration) ease;
+  }
+
+  .post:hover,
+  .post:focus-within {
+    border-color: var(--color-border-strong);
+  }
+
+  /* Fixed 16:9 box: no layout shift, and a neutral placeholder when there is no cover. */
+  .post__cover {
+    aspect-ratio: 16 / 9;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post__cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .post__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    flex: 1;
+  }
+
+  .post__date {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .post__title {
+    font-size: var(--text-lg);
+    line-height: 1.3;
+  }
+
+  /* The title is the card's only link; at least 40 px tall. */
+  .post__title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    text-decoration: none;
+  }
+
+  .post__title a:hover {
+    text-decoration: underline;
+  }
+
+  .post__excerpt {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .post__tags {
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+</style>

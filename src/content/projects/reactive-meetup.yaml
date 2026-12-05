@@ -1,0 +1,10 @@
+title: "Reactive Meetup"
+tagline: "Demo code from a reactive programming meetup talk."
+description: "Demo code from a reactive programming meetup talk given with Özgür Rahmi Dönmez."
+tier: "open-source"
+order: 7
+tags:
+  - "Java"
+  - "Project Reactor"
+links:
+  repo: "https://github.com/sercancelenk/reactive-meetup"

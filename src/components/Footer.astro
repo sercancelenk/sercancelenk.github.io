@@ -1,0 +1,37 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© {year} {profile.name}</p>
+    <p>
+      Built with <a href="https://astro.build" rel="noopener">Astro</a> ·
+      <a href="https://github.com/sercancelenk/sercancelenk.github.io" rel="noopener">Source</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+  }
+
+  .footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+</style>

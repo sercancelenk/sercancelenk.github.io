@@ -1,0 +1,11 @@
+title: "AI MR Review"
+tagline: "Reviews GitLab merge requests with an LLM and writes senior-level comments."
+description: "Analyses GitLab merge requests with an LLM and writes senior-level review comments. Results are exposed over a REST API."
+tier: "open-source"
+order: 3
+tags:
+  - "Python"
+  - "OpenAI"
+  - "GitLab"
+links:
+  repo: "https://github.com/sercancelenk/ai-mr-review"

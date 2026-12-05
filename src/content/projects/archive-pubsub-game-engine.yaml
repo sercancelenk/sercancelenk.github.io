@@ -1,0 +1,13 @@
+title: "Online Pub/Sub Game Engine"
+tagline: "Reactive publish/subscribe engine for the online gaming platform."
+description: "Java 8, Spring WebFlux and Project Reactor, with Kafka for pub/sub messaging and Redis."
+tier: "archive"
+order: 4
+org: "Turkcell Technology"
+period: "from 2018"
+tags:
+  - "Java 8"
+  - "Spring WebFlux"
+  - "Reactor"
+  - "Kafka"
+  - "Redis"

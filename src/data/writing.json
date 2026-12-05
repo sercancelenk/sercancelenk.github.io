@@ -1,0 +1,125 @@
+[
+  {
+    "id": "https://medium.com/p/9b62c8daa371",
+    "title": "OrionWiki: Turning Any Git Repository into an AI‑Generated Architecture Wiki",
+    "url": "https://medium.com/@sercan.celenk/orionwiki-turning-any-git-repository-into-an-ai-generated-architecture-wiki-9b62c8daa371",
+    "date": "2025-12-07",
+    "tags": [
+      "ai-wiki",
+      "ai"
+    ],
+    "excerpt": "Modern codebases grow fast. Documentation… usually doesn’t. You join a new repo and your first questions are:",
+    "cover": "9b62c8daa371.png"
+  },
+  {
+    "id": "https://medium.com/p/a67d9fea3de4",
+    "title": "Building an AI Chat Assistant with LangChain, Chainlit, and Ollama: A Full-Stack Journey",
+    "url": "https://medium.com/@sercan.celenk/building-an-ai-chat-assistant-with-langchain-chainlit-and-ollama-a-full-stack-journey-a67d9fea3de4",
+    "date": "2025-04-08",
+    "tags": [
+      "llama-3",
+      "ai-chatassistant",
+      "chainlit",
+      "langchain"
+    ],
+    "excerpt": "Language models are rapidly reshaping the way we build applications, and developers of all levels are looking for ways to harness this power. But many LLM apps remain either too…",
+    "cover": "a67d9fea3de4.png"
+  },
+  {
+    "id": "https://medium.com/p/fa0b2e920ca7",
+    "title": "Automate GitLab Merge Request Reviews with OpenAI: Building simple an AI-Powered Code Review System",
+    "url": "https://medium.com/@sercan.celenk/automate-gitlab-merge-request-reviews-with-openai-building-simple-an-ai-powered-code-review-system-fa0b2e920ca7",
+    "date": "2025-03-21",
+    "tags": [
+      "openai",
+      "ai-powered",
+      "mr-review"
+    ],
+    "excerpt": "Code reviews are the backbone of high-quality software development — ensuring bugs are caught early, standards are met, and knowledge is shared across teams. But let’s face it…",
+    "cover": "fa0b2e920ca7.jpg"
+  },
+  {
+    "id": "https://medium.com/p/085ffd67fda0",
+    "title": "Mastering Reactive Programming with Spring Boot",
+    "url": "https://medium.com/@sercan.celenk/mastering-reactive-programming-with-spring-boot-085ffd67fda0",
+    "date": "2025-02-23",
+    "tags": [],
+    "excerpt": "Traditional programming models struggle with scalability, responsiveness, and resiliency in high-load environments. Reactive Programming solves these challenges by shifting from…",
+    "cover": "085ffd67fda0.jpg"
+  },
+  {
+    "id": "https://medium.com/p/1c951d3acd70",
+    "title": "Building an SSE Proxy in Go: Streaming and Forwarding Server-Sent Events",
+    "url": "https://medium.com/@sercan.celenk/building-an-sse-proxy-in-go-streaming-and-forwarding-server-sent-events-1c951d3acd70",
+    "date": "2025-02-23",
+    "tags": [
+      "golang",
+      "sse"
+    ],
+    "excerpt": "Real-Time Data Streaming with Primary and Forwarding SSE",
+    "cover": "1c951d3acd70.jpg"
+  },
+  {
+    "id": "https://medium.com/p/1f18908e9e78",
+    "title": "Introducing Kafka UI: Simplifying Apache Kafka Management with a User-Friendly Interface",
+    "url": "https://medium.com/@sercan.celenk/introducing-kafka-ui-simplifying-apache-kafka-management-with-a-user-friendly-interface-1f18908e9e78",
+    "date": "2025-02-23",
+    "tags": [
+      "kafka",
+      "kafka-manager",
+      "apache-kafka-ui"
+    ],
+    "excerpt": "Effortlessly Monitor and Manage Your Kafka Clusters",
+    "cover": "1f18908e9e78.png"
+  },
+  {
+    "id": "https://medium.com/p/94907f2530ac",
+    "title": "Embracing Decentralized E-Commerce: Integrating Cryptocurrency Payments with DApp Technology",
+    "url": "https://medium.com/@sercan.celenk/embracing-decentralized-e-commerce-integrating-cryptocurrency-payments-with-dapp-technology-94907f2530ac",
+    "date": "2025-02-23",
+    "tags": [
+      "blockchain",
+      "dapps",
+      "blockchain-technology"
+    ],
+    "excerpt": "Revolutionizing Online Transactions through Blockchain",
+    "cover": "94907f2530ac.jpg"
+  },
+  {
+    "id": "https://medium.com/p/958e6d371760",
+    "title": "Analyzing Schema Registry Performance in Apache Kafka: A Deep Dive into Avro, Protobuf, and JSON",
+    "url": "https://medium.com/@sercan.celenk/analyzing-schema-registry-performance-in-apache-kafka-a-deep-dive-into-avro-protobuf-and-json-958e6d371760",
+    "date": "2025-02-23",
+    "tags": [
+      "kafka-schema-registry",
+      "apache-kafka"
+    ],
+    "excerpt": "Apache Kafka, the backbone of modern event-driven architectures, relies heavily on schema management for efficient message serialization and deserialization. Choosing the right…",
+    "cover": "958e6d371760.jpg"
+  },
+  {
+    "id": "https://medium.com/p/9fc692a23e47",
+    "title": "Building a Generative AI Chatbot with FastAPI and LlamaIndex",
+    "url": "https://medium.com/@sercan.celenk/building-a-generative-ai-chatbot-with-fastapi-and-llamaindex-9fc692a23e47",
+    "date": "2025-02-23",
+    "tags": [
+      "openai",
+      "generative-ai-use-cases"
+    ],
+    "excerpt": "A Step-by-Step Guide to Creating an AI-Powered Assistant with URL-Based Training",
+    "cover": "9fc692a23e47.jpg"
+  },
+  {
+    "id": "https://medium.com/p/cb195726dfdc",
+    "title": "Introducing Kafka Topic Garbage Collector: Streamlining Apache Kafka Management",
+    "url": "https://medium.com/@sercan.celenk/introducing-kafka-topic-garbage-collector-streamlining-apache-kafka-management-cb195726dfdc",
+    "date": "2025-02-23",
+    "tags": [
+      "apache-kafka",
+      "kafka-topic-gc",
+      "spring-boot-3"
+    ],
+    "excerpt": "In dynamic data environments, Apache Kafka serves as a backbone for real-time data streaming. However, as systems evolve, numerous topics may become obsolete, leading to…",
+    "cover": "cb195726dfdc.jpg"
+  }
+]

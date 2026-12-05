@@ -1,0 +1,9 @@
+title: "Senior Developer Bootcamp"
+tagline: "A hands-on, 35-module curriculum for moving from mid-level to senior engineer."
+description: "A hands-on curriculum of 35 modules for engineers moving from mid-level to senior. The content is in Turkish."
+tier: "open-source"
+order: 5
+tags:
+  - "Java"
+links:
+  repo: "https://github.com/sercancelenk/senior-software-engineer-evoluation"

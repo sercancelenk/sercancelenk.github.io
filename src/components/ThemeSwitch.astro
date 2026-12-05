@@ -1,0 +1,67 @@
+---
+// Cycles through the registry in src/themes.ts. Hidden without JavaScript (the OS preference applies).
+import { themes } from '../themes';
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  class="icon-btn theme-switch js-only"
+  data-theme-switch
+  data-themes={JSON.stringify(themes)}
+  aria-label="Change colour theme"
+>
+  <span class="theme-switch__icon theme-switch__icon--light"><Icon name="moon" /></span>
+  <span class="theme-switch__icon theme-switch__icon--dark"><Icon name="sun" /></span>
+</button>
+
+<script>
+  import type { Theme } from '../themes';
+
+  const root = document.documentElement;
+
+  function setup(button: HTMLButtonElement) {
+    const list = JSON.parse(button.dataset.themes ?? '[]') as Theme[];
+    if (list.length < 2) return;
+
+    const sync = () => {
+      const index = Math.max(0, list.findIndex((t) => t.id === root.dataset.theme));
+      const current = list[index];
+      const next = list[(index + 1) % list.length];
+      if (!current || !next) return;
+      root.dataset.scheme = current.colorScheme;
+      button.setAttribute('aria-label', `Colour theme: ${current.label}. Switch to ${next.label}`);
+      button.title = `Switch to ${next.label} theme`;
+      return next;
+    };
+
+    sync();
+    button.addEventListener('click', () => {
+      const next = sync();
+      if (!next) return;
+      root.dataset.theme = next.id;
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', next.colorScheme);
+      const bg = getComputedStyle(root).getPropertyValue('--color-bg').trim();
+      if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+      try {
+        localStorage.setItem('theme', next.id);
+      } catch {
+        /* storage unavailable (private mode): the choice lasts for this page only */
+      }
+      sync();
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-switch]').forEach(setup);
+</script>
+
+<style>
+  .theme-switch__icon {
+    display: none;
+  }
+  /* Icon shows the scheme you switch to. data-scheme is set by the script above. */
+  :global([data-scheme='light']) .theme-switch__icon--light,
+  :global([data-scheme='dark']) .theme-switch__icon--dark {
+    display: contents;
+  }
+</style>

@@ -1,0 +1,11 @@
+title: "Kafka Topic GC"
+tagline: "Monitors topic usage across Kafka clusters to surface topics nobody uses."
+description: "Watches topic usage across Kafka clusters and surfaces the topics nobody uses, so they can be cleaned up. Built on Spring Boot 3 with virtual threads and the Kafka Admin Client."
+tier: "open-source"
+order: 2
+tags:
+  - "Spring Boot 3"
+  - "Virtual Threads"
+  - "Kafka Admin Client"
+links:
+  repo: "https://github.com/sercancelenk/kafka-topic-gc"
