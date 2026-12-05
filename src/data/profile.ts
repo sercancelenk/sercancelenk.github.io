@@ -9,7 +9,7 @@ const data = {
   location: 'İzmir, Türkiye',
   // `{years}` is filled in at build time from the earliest experience start (see src/lib/content.ts).
   intro:
-    '{years}+ years building software in startups and enterprise-scale organisations: high-throughput, event-driven backend systems and tools that help engineers do their best work.',
+    "I build high-throughput, event-driven backend systems and tools that help engineers do their best work. I've been doing it since 2008, in startups and at enterprise scale.",
   about: [
     'I have been building software for {years}+ years, since 2008, in both startups and enterprise-scale organisations: mostly in Java, and also in Kotlin, Go, Scala, Ruby and Python. Today I am an Expert Software Engineer at Trendyol Group, working on event-driven, domain-driven systems that process large volumes of data on Apache Kafka.',
     'Before Trendyol I spent several years at Turkcell Technology on the backends of consumer products such as the Fizy music platform and the Dergilik magazine platform, including reactive messaging that handled more than 250,000 concurrent WebSocket connections on a single machine.',
