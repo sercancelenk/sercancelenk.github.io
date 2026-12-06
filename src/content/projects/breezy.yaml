@@ -2,7 +2,7 @@ title: "Breezy"
 tagline: "A native, privacy-first cleanup app for macOS."
 description: "Finds caches, logs, build artifacts, stale downloads and large forgotten files, and explains what happens if you delete each one. Nothing moves to the Trash until you approve it, and your data never leaves the Mac."
 tier: "featured"
-order: 2
+order: 4
 tags:
   - "Swift"
   - "SwiftUI"

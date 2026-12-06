@@ -1,0 +1,12 @@
+title: "Game Bazaar"
+tagline: "Browser games for phone, tablet and computer."
+description: "A collection of browser games: 2048, Sudoku, Pathway, Squeak Quest and Starter Lamps. No account and no ads; saves stay on the device. Installs as an app, in English and Turkish."
+tier: "featured"
+order: 3
+tags:
+  - "React"
+  - "PWA"
+  - "Browser games"
+  - "No account"
+links:
+  site: "https://www.gamebaz.net/"

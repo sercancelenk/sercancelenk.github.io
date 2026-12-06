@@ -2,7 +2,7 @@ title: "Cadence"
 tagline: "A local-first workspace for the way you actually work."
 description: "People, tasks, notes and agenda in one place, encrypted on your device. AI when you want it, off when you don't."
 tier: "featured"
-order: 1
+order: 2
 tags:
   - "TypeScript"
   - "Local-first"

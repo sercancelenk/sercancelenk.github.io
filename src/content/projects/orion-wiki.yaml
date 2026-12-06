@@ -2,7 +2,7 @@ title: "OrionWiki"
 tagline: "An LLM-powered documentation generator for Git repositories."
 description: "Point it at a GitHub or GitLab repository, including on-prem GitLab, and it produces an interactive architecture wiki with diagrams as a single HTML page."
 tier: "featured"
-order: 3
+order: 1
 tags:
   - "Python"
   - "LLM"
